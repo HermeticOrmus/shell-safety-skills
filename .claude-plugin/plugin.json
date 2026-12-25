@@ -1,0 +1,12 @@
+{
+  "name": "shell-safety",
+  "description": "Shell-safety discipline for bash and sh scripts: set -euo pipefail boilerplate, quoting, arrays, error handling, anti-patterns",
+  "author": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "homepage": "https://github.com/HermeticOrmus/shell-safety-skills",
+  "repository": "https://github.com/HermeticOrmus/shell-safety-skills",
+  "license": "MIT",
+  "keywords": ["bash", "shell", "shellcheck", "scripting"]
+}

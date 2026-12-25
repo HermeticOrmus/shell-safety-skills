@@ -19,6 +19,8 @@
 
 > **A single `CLAUDE.md` for shell-safety discipline. `set -euo pipefail` boilerplate, proper quoting, array handling, error patterns, anti-patterns. Universal bash hygiene for AI-generated shell scripts.**
 
+Install it in one line: see [Install](#install).
+
 ## The problem
 
 Bash is forgiving in dangerous ways. Scripts run to completion past failures by default. Unset variables expand to empty strings. Word-splitting happens on spaces inside filenames. AI-generated shell scripts inherit these defaults — which means AI-generated shell is often subtly wrong in ways that pass tests but break in production.
@@ -55,6 +57,33 @@ Full content: [`CLAUDE.md`](CLAUDE.md). Worked examples: [`EXAMPLES.md`](EXAMPLE
 
 ## Install
 
+### In Claude Code, one line
+
+```bash
+claude plugin install shell-safety --marketplace HermeticOrmus/shell-safety-skills
+```
+
+This adds the repository as a plugin marketplace and installs the `shell-safety` plugin. The plugin carries the skill in [`skills/shell-safety/`](skills/shell-safety/), which Claude Code lists as `shell-safety:shell-safety`. The one-step form needs Claude Code 2.1.292 or later. On an older version, run the two steps:
+
+```bash
+claude plugin marketplace add HermeticOrmus/shell-safety-skills
+claude plugin install shell-safety@shell-safety-skills
+```
+
+### In other agents, one line
+
+The [`skills`](https://skills.sh/docs) CLI installs the same skill into the current project for the agents it supports:
+
+```bash
+npx skills add HermeticOrmus/shell-safety-skills
+```
+
+To see what it would install first:
+
+```bash
+npx skills add HermeticOrmus/shell-safety-skills --list
+```
+
 ### As a project CLAUDE.md
 
 Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository (or alongside a `scripts/` directory).
@@ -63,9 +92,15 @@ Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository (or alongside a `sc
 curl -o CLAUDE.md https://raw.githubusercontent.com/HermeticOrmus/shell-safety-skills/main/CLAUDE.md
 ```
 
-### As a Claude Code skill
+### By hand
 
-The same content as an installable skill: [`skills/shell-safety/`](skills/shell-safety/).
+The fallback when you want no tool in between: clone the repository and copy the skill folder into your personal skills directory.
+
+```bash
+git clone https://github.com/HermeticOrmus/shell-safety-skills
+mkdir -p ~/.claude/skills
+cp -r shell-safety-skills/skills/shell-safety ~/.claude/skills/
+```
 
 ### In Cursor
 
