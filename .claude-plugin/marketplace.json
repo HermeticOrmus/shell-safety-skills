@@ -1,0 +1,15 @@
+{
+  "name": "shell-safety-skills",
+  "description": "Shell-safety discipline for AI-generated shell scripts",
+  "owner": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "plugins": [
+    {
+      "name": "shell-safety",
+      "source": "./",
+      "description": "Shell-safety discipline for bash and sh scripts: set -euo pipefail boilerplate, quoting, arrays, error handling, anti-patterns"
+    }
+  ]
+}
